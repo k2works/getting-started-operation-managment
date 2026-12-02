@@ -34,6 +34,7 @@ markdown_extensions:
   - pymdownx.tasklist
   - pymdownx.emoji
   - admonition
+  - pymdownx.details
   - toc:
       permalink: true
   - plantuml_markdown:
@@ -89,6 +90,10 @@ nav:
       - 概要: journal/index.md
   - 記事:
       - 概要: article/index.md
+      - 運営管理のためのプログラミング入門:
+          - 概要: article/operation-management-programming/index.md
+          - この記事の読み方: article/operation-management-programming/how-to-read.md
+          - 第 1 章 準備とはじめてのテスト: article/operation-management-programming/01-preparation-and-first-test.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

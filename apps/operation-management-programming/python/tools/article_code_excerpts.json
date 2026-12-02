@@ -1,0 +1,8 @@
+{
+  "01-preparation-and-first-test.md": [
+    "def productivity(output: int, inputs: int) -> float:\n    return output / inputs",
+    "def productivity(output: int, inputs: int) -> float:\n    if inputs <= 0:\n        raise ValueError(\"投入量は 0 より大きくなければならない\")\n    if output < 0:\n        raise ValueError(\"産出量は 0 以上でなければならない\")\n    return output / inputs",
+    "def yield_rate(output: int, material: int) -> float:\n    if output > material:\n        raise ValueError(\"製品の量は、投入した材料の量を超えられない\")\n    return productivity(output, material)",
+    "def operating_rate(operating: int, available: int) -> float:\n    if operating > available:\n        raise ValueError(\"稼働した時間は、利用できる時間を超えられない\")\n    return productivity(operating, available)"
+  ]
+}

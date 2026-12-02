@@ -9,6 +9,7 @@
     "docs:stop": "gulp mkdocs:stop",
     "docs:build": "gulp mkdocs:build",
     "manual:build": "gulp manual:build",
+    "notebook:operation": "node ops/scripts/notebook.js operation-management-programming",
     "vault:encrypt": "gulp vault:encrypt",
     "vault:decrypt": "gulp vault:decrypt",
     "vault:view": "gulp vault:view",
