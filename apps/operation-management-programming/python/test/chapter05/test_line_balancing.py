@@ -16,6 +16,14 @@ def test_サイクルタイムは稼働時間を生産量で割った時間() ->
     assert cycle_time(available=28_800, output=480) == 60
 
 
+def test_割り切れないサイクルタイムは小数になる() -> None:
+    assert cycle_time(available=28_800, output=500) == pytest.approx(57.6)
+
+
+def test_生産量が1ならサイクルタイムは稼働時間() -> None:
+    assert cycle_time(available=60, output=1) == 60
+
+
 @pytest.mark.parametrize("output", [0, -1])
 def test_生産量が0以下ならサイクルタイムは求められない(output: int) -> None:
     with pytest.raises(ValueError, match="生産量は 1 以上"):
@@ -36,6 +44,10 @@ def test_バランスロス率は1から編成効率を引いた値() -> None:
 def test_むだのない編成では編成効率は1() -> None:
     assert line_efficiency([30, 30], stations=1, cycle=60) == 1
     assert balance_loss_rate([30, 30], stations=1, cycle=60) == 0
+
+
+def test_サイクルタイムは1秒未満でもよい() -> None:
+    assert line_efficiency([1], stations=2, cycle=0.5) == 1
 
 
 @pytest.mark.parametrize(("stations", "cycle"), [(0, 60), (3, 0)])

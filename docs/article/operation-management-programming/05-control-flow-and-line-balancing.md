@@ -414,14 +414,14 @@ def assign_stations(
 
 ### Refactor
 
-規則の 2・3（探す・選ぶ）を `_longest_fit` に、先行関係の判定を `_is_ready` に分けたので、`assign_stations` は、5.3 の規則の 1〜4 の流れだけを読めます。完成形は `lib/chapter05/line_balancing.py` で、完成形のテストは、自分で書いたものと同じ 16 件です。章のテスト（図のテストを含む）は、次のとおりです。
+規則の 2・3（探す・選ぶ）を `_longest_fit` に、先行関係の判定を `_is_ready` に分けたので、`assign_stations` は、5.3 の規則の 1〜4 の流れだけを読めます。完成形は `lib/chapter05/line_balancing.py` で、完成形のテストは、自分で書いた 16 件に、サイクルタイムの境界（割り切れない、生産量が 1、1 秒未満）の 3 件を足しています。章のテスト（図のテストを含む）は、次のとおりです。
 
 ```bash
 uv run pytest test/chapter05
 ```
 
 ```text
-22 passed
+25 passed
 ```
 
 ### 予想の答え合わせ

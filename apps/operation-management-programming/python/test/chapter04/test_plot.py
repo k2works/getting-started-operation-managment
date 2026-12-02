@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from matplotlib.patches import Rectangle
 
@@ -31,6 +32,11 @@ def test_題名と目盛りに方式と時間を書く() -> None:
     (ax,) = plot_standard_time(120, 20).axes
     assert ax.get_title() == "Normal 60.0 s, external 72.0 s, internal 75.0 s"
     assert [t.get_text() for t in ax.get_xticklabels()] == ["External", "Internal"]
+
+
+def test_棒は目盛りの位置に置く() -> None:
+    (ax,) = plot_standard_time(120, 20).axes
+    assert np.asarray(ax.get_xticks()).tolist() == [0, 1]
 
 
 def test_余裕率が0なら余裕時間の高さは0() -> None:

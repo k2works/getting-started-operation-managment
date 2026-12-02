@@ -390,14 +390,14 @@ def classify_jan(code: str) -> dict[str, str]:
 
 ### Refactor
 
-関数の名前と docstring で、何をするかが読めるようになっています。完成形は `lib/chapter03/jan.py` で、ファイルの先頭に、このファイルの説明（docstring）が 1 行あります。完成形のテストは、自分で書いたものと同じ 27 件です。
+関数の名前と docstring で、何をするかが読めるようになっています。完成形は `lib/chapter03/jan.py` で、ファイルの先頭に、このファイルの説明（docstring）が 1 行あります。完成形のテストは、自分で書いたもの 27 件に、正しくないときに `False` そのものを返すことを確かめる 1 件を足した 28 件です。
 
 ```bash
 uv run pytest test/chapter03
 ```
 
 ```text
-27 passed
+28 passed
 ```
 
 ### 予想の答え合わせ

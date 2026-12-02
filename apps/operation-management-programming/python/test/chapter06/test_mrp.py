@@ -33,6 +33,15 @@ def test_品目の値の範囲(
         Item("X", lead_time=lead_time, lot_size=lot_size, on_hand=on_hand)
 
 
+def test_品目と記録は書き換えられない() -> None:
+    item = Item("X", lead_time=1)
+    record = mrp_record([0], item)
+    with pytest.raises(AttributeError):
+        item.on_hand = 1  # type: ignore[misc]
+    with pytest.raises(AttributeError):
+        record.net = []  # type: ignore[misc]
+
+
 def test_正味所要量は手持ちで足りない分() -> None:
     record = mrp_record([0, 20, 40, 0], Item("A", lead_time=1, on_hand=30))
     assert record.net == [0, 0, 30, 0]
@@ -65,6 +74,11 @@ def test_リードタイム0なら受け入れる期に発注する() -> None:
 def test_計画の期間より前に発注が要るなら計算できない() -> None:
     with pytest.raises(MrpError, match="X の発注が、計画の最初の期より前"):
         mrp_record([0, 10, 0, 0], Item("X", lead_time=2))
+
+
+def test_最初の期より前に1個でも要るなら計算できない() -> None:
+    with pytest.raises(MrpError, match="計画の最初の期より前"):
+        mrp_record([1, 0], Item("X", lead_time=1))
 
 
 def test_記録は総所要量も持つ() -> None:

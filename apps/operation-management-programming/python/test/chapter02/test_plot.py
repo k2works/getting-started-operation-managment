@@ -18,6 +18,15 @@ def test_左の図は売価を原価と値入額に分けて積む() -> None:
     assert left.get_title() == "Price 800 yen"
 
 
+def test_左の棒は目盛りの位置に置く() -> None:
+    left, _ = plot_markup(cost=600, markup_percent=25).axes
+    assert np.asarray(left.get_xticks()).tolist() == [0]
+    for container in left.containers:
+        (bar,) = list(container)
+        assert isinstance(bar, Rectangle)
+        assert bar.get_x() + bar.get_width() / 2 == 0
+
+
 def test_右の図は換算の曲線と今の値入率の点を描く() -> None:
     _, right = plot_markup(cost=600, markup_percent=25).axes
     curve, point = right.get_lines()

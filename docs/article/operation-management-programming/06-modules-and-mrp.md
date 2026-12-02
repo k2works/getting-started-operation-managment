@@ -566,14 +566,14 @@ def _add_to_children(
 
 ### Refactor
 
-`bom.py` は部品表だけ、`mrp.py` は計画だけを受け持つので、部品表の形を変えても、計画のコードは読み込む名前が変わらなければ直さずに済みます。完成形は `lib/chapter06/` で、`mrp.py` は `lib.chapter06.bom` から読み込みます。完成形のテストは、自分で書いたものと同じです。
+`bom.py` は部品表だけ、`mrp.py` は計画だけを受け持つので、部品表の形を変えても、計画のコードは読み込む名前が変わらなければ直さずに済みます。完成形は `lib/chapter06/` で、`mrp.py` は `lib.chapter06.bom` から読み込みます。完成形のテストは、書き換えられないこと、1 個でも先に要ること、行の順の 3 件を足しています。
 
 ```bash
 uv run pytest test/chapter06
 ```
 
 ```text
-26 passed
+29 passed
 ```
 
 ### 予想の答え合わせ

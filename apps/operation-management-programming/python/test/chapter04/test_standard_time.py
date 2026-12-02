@@ -20,6 +20,14 @@ def test_遅い作業者のレイティングは100より小さい() -> None:
     assert normal_time(observed=80, rating_percent=75) == 60
 
 
+def test_割り切れない正味時間は小数になる() -> None:
+    assert normal_time(observed=45, rating_percent=110) == pytest.approx(49.5)
+
+
+def test_レイティング係数は1でもよい() -> None:
+    assert normal_time(observed=100, rating_percent=1) == 1
+
+
 def test_観測時間は0以上でなければならない() -> None:
     assert normal_time(observed=0, rating_percent=120) == 0
     with pytest.raises(ValueError, match="観測時間は 0 以上"):

@@ -45,6 +45,11 @@ def test_打ち間違いや形の違うコードは正しくない(code: str) ->
     assert not is_valid_jan(code)
 
 
+def test_正しくないときはFalseそのものを返す() -> None:
+    assert is_valid_jan("4512345678916") is False
+    assert is_valid_jan("451234567890") is False
+
+
 def test_日本の事業者のコード() -> None:
     assert classify_jan("4512345678906") == {"marking": "ソース", "country": "日本"}
 

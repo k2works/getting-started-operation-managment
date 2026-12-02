@@ -54,6 +54,11 @@ def test_低位レベルコードは品目が現れる最も深い段() -> None:
     assert low_level_codes(SHELF, "X") == {"X": 0, "A": 1, "B": 1, "C": 2}
 
 
+def test_行の順に関係なく低位レベルコードを求める() -> None:
+    bom = [BomLine("D", "E", 1), BomLine("A", "D", 1), BomLine("X", "A", 1)]
+    assert low_level_codes(bom, "X") == {"X": 0, "A": 1, "D": 2, "E": 3}
+
+
 def test_部品表が輪になっていたら展開できない() -> None:
     bom = [BomLine("X", "A", 1), BomLine("A", "B", 1), BomLine("B", "A", 1)]
     with pytest.raises(MrpError, match="輪"):

@@ -31,6 +31,10 @@ def test_売価が1円でも売価値入率を計算できる() -> None:
     assert markup_on_price(price=1, cost=0) == 1
 
 
+def test_原価が1円でも原価値入率を計算できる() -> None:
+    assert markup_on_cost(price=2, cost=1) == 1
+
+
 @pytest.mark.parametrize("price", [0, -1])
 def test_売価が0以下なら売価値入率は計算できない(price: int) -> None:
     with pytest.raises(ValueError, match="売価は 1 円以上"):
