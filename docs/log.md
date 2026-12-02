@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-02
+* **Creation**: 連載 [運営管理のためのプログラミング入門](/article/operation-management-programming/index.md) を新規作成。[この記事の読み方](/article/operation-management-programming/how-to-read.md) と [第 1 章 準備とはじめてのテスト](/article/operation-management-programming/01-preparation-and-first-test.md) を追加し、[記事索引](/article/index.md) の方針文を、このリポジトリの記事と外部リンクの 2 区分に変更。MkDocs のナビゲーションに登録し、`pymdownx.details` を有効化（claude-code）
 * **Creation**: 連載「運営管理のためのプログラミング入門」の執筆計画 `docs/article/operation-management-programming/outline.md` を作成（サイトには載せない）。手元の参照資料 `docs/article/運営管理*.md` を Git とサイトから除外し、`article/*/outline.md` をサイトから除外（claude-code）
 
 ## 2026-12-01
