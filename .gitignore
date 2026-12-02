@@ -1,0 +1,27 @@
+# 依存関係
+node_modules/
+
+# 環境変数（秘密情報）
+.env
+.env.*
+.env.keys
+!.env.example
+!.env.vault
+
+# ビルド成果物
+site/
+dist/
+build/
+coverage/
+*.log
+
+# IDE・エディタ
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# AI エージェントのローカル設定
+.claude/settings.local.json
