@@ -1,5 +1,8 @@
 # Docs Update Log
 
+## 2026-12-02
+* **Creation**: 連載「運営管理のためのプログラミング入門」の執筆計画 `docs/article/operation-management-programming/outline.md` を作成（サイトには載せない）。手元の参照資料 `docs/article/運営管理*.md` を Git とサイトから除外し、`article/*/outline.md` をサイトから除外（claude-code）
+
 ## 2026-12-01
 * **Update**: [テンプレートの README](/template/README.md) と [アプリケーション開発環境セットアップ手順書](/template/アプリケーション開発環境セットアップ手順書.md) の Node.js の前提バージョンを 26 に更新（claude-code/claude-sonnet-5-5）
 
