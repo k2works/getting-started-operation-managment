@@ -25,3 +25,6 @@ coverage/
 
 # AI エージェントのローカル設定
 .claude/settings.local.json
+
+# 市販講座を要約した手元の参照資料（Git にもサイトにも載せない）
+docs/article/運営管理*.md
