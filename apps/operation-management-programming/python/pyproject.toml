@@ -1,0 +1,68 @@
+[project]
+name = "operation-management-programming"
+version = "0.1.0"
+description = "運営管理のためのプログラミング入門（Python 版）"
+requires-python = ">=3.12"
+# 読者が使うもの（ノートブックを含む）。数値計算のライブラリは、初めて使う章で足す
+dependencies = [
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1",
+    "jupyterlab>=4.4",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+]
+
+# 手元・CI のどこでも同じ Python（.python-version）を使うため、uv が管理する Python に限定する
+[tool.uv]
+python-preference = "only-managed"
+
+# 記事の検査ツールは、シリーズ共通のパッケージ（apps/article-tools/）
+[tool.uv.sources]
+article-tools = { path = "../../article-tools", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+# 同じ名前のテストファイル（test_plot.py など）が、章をまたいで並んでも、衝突しない
+addopts = ["--import-mode=importlib"]
+# 無限ループになる変異や不具合で、テストが止まらなくなるのを防ぐ（1 件 60 秒）。
+# カーネルを起動するノートブックの実行テストだけは、テスト側で 180 秒に広げている
+timeout = 60
+# Windows で、Jupyter のカーネルを起動したときの、無害な警告
+filterwarnings = [
+    "ignore:Proactor event loop does not implement add_reader:RuntimeWarning",
+]
+
+[tool.coverage.run]
+source = ["lib"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+# ipywidgets は、型の情報を配布していない
+[[tool.mypy.overrides]]
+module = ["ipywidgets"]
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+    "article-tools",
+    "mypy>=1.13",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.8",
+    "tox>=4.0",
+]

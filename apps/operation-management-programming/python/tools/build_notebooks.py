@@ -1,0 +1,36 @@
+"""Jupyter Notebook（notebooks/）を、書き出す。
+
+    uv run python -m tools.build_notebooks            # すべて
+    uv run python -m tools.build_notebooks ch01       # 名前を指定（前方一致）
+
+各ノートブックは、(1) 説明、(2) 数字を書き換えるセル（Parameters）、(3) 各章の関数を
+呼んで、結果を表示するセル、(4) 図、(5) スライダー、(6) 「試してみよう」の順にそろえる。
+セルの並びは、章ごとに tools/notebooks/chNN.py に書く。
+`試してみよう` に書く数値は、実際に実行して確かめた値だけにする。
+"""
+
+import sys
+from pathlib import Path
+
+from tools.notebook_builder import write
+from tools.notebooks import ch01
+from tools.sliders import NotebookSpec
+
+NOTEBOOKS_DIR = Path(__file__).resolve().parents[1] / "notebooks"
+NOTEBOOKS: dict[str, NotebookSpec] = {
+    ch01.NAME: ch01.SPEC,
+}
+
+
+def main() -> None:
+    prefixes = sys.argv[1:]
+    for name, spec in sorted(NOTEBOOKS.items()):
+        if prefixes and not any(name.startswith(p) for p in prefixes):
+            continue
+        path = NOTEBOOKS_DIR / f"{name}.ipynb"
+        write(path, spec.cells())
+        print(f"生成: {path.name}")
+
+
+if __name__ == "__main__":
+    main()
