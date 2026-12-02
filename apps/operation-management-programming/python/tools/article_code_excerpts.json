@@ -11,5 +11,8 @@
   ],
   "03-containers-and-jan-code.md": [
     "def jan_check_digit(body: str) -> int:\n    digits = [int(char) for char in body]\n    total = sum(digits[-1::-2]) * 3 + sum(digits[-2::-2])\n    return (10 - total % 10) % 10"
+  ],
+  "04-functions-and-standard-time.md": [
+    "def normal_time(observed: float, rating_percent: int = 100) -> float:\n    return observed * rating_percent / 100"
   ]
 }
