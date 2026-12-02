@@ -39,7 +39,8 @@ price = price_from_cost(cost, markup_percent)
 print(f"売価: {price:,} 円（値入額 {price - cost:,} 円）")
 print(f"売価値入率: {markup_on_price(price, cost):.1%}")
 print(f"原価値入率: {markup_on_cost(price, cost):.1%}")
-print(f"原価に {markup_percent}% を足した値: {cost * (100 + markup_percent) // 100:,} 円")
+added = cost * (100 + markup_percent) // 100
+print(f"原価に {markup_percent}% を足した値: {added:,} 円")
 """
         ),
         markdown("## 図"),

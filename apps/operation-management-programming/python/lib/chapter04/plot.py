@@ -9,15 +9,16 @@ from lib.chapter04.standard_time import (
     standard_time_internal,
 )
 
+OBSERVED_SECONDS = 50.0
 
-def plot_standard_time(
-    rating_percent: int, allowance_percent: int, observed: float = 50.0
-) -> Figure:
-    """レイティング係数と余裕率（どちらもパーセント）から、2 つの方式の標準時間の図を返す。
+
+def plot_standard_time(rating_percent: int, allowance_percent: int) -> Figure:
+    """観測時間 50 秒の作業の、レイティング係数と余裕率（どちらもパーセント）から、
+    2 つの方式の標準時間の図を返す。
 
     図の中の文字は英語にする。
     """
-    normal = normal_time(observed, rating_percent)
+    normal = normal_time(OBSERVED_SECONDS, rating_percent)
     rate = allowance_percent / 100
     totals = [
         standard_time_external(normal, rate),

@@ -33,11 +33,11 @@ def test_題名と目盛りに方式と時間を書く() -> None:
     assert [t.get_text() for t in ax.get_xticklabels()] == ["External", "Internal"]
 
 
-def test_観測時間を変えられる() -> None:
+def test_余裕率が0なら余裕時間の高さは0() -> None:
     bars = _bars(rating=100, allowance=0)
     assert bars["Allowance"] == [(0, 50, 0), (1, 50, 0)]
-    (ax,) = plot_standard_time(100, 0, observed=30).axes
-    assert ax.get_title() == "Normal 30.0 s, external 30.0 s, internal 30.0 s"
+    (ax,) = plot_standard_time(100, 0).axes
+    assert ax.get_title() == "Normal 50.0 s, external 50.0 s, internal 50.0 s"
 
 
 def test_縦軸は0から始まり長いほうの上に凡例の余白を取る() -> None:

@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
@@ -21,19 +22,20 @@ def test_右の図は換算の曲線と今の値入率の点を描く() -> None:
     _, right = plot_markup(cost=600, markup_percent=25).axes
     curve, point = right.get_lines()
     assert isinstance(curve, Line2D)
-    xs, ys = curve.get_xdata(), curve.get_ydata()
+    xs = np.asarray(curve.get_xdata()).tolist()
+    ys = np.asarray(curve.get_ydata()).tolist()
     assert (xs[0], ys[0]) == (0, 0)
     assert xs[-1] == pytest.approx(0.9)
     assert ys[-1] == pytest.approx(9)
-    assert list(point.get_xdata()) == [0.25]
-    assert list(point.get_ydata()) == pytest.approx([1 / 3])
+    assert np.asarray(point.get_xdata()).tolist() == [0.25]
+    assert np.asarray(point.get_ydata()).tolist() == pytest.approx([1 / 3])
     assert right.get_title() == "On price 25.0% = on cost 33.3%"
 
 
 def test_点は切り上げた売価から求めた値入率に置く() -> None:
     _, right = plot_markup(cost=1000, markup_percent=40).axes
     _, point = right.get_lines()
-    assert list(point.get_xdata()) == [pytest.approx(667 / 1667)]
+    assert np.asarray(point.get_xdata()).tolist() == [pytest.approx(667 / 1667)]
 
 
 def test_値入率が0でも描ける() -> None:
