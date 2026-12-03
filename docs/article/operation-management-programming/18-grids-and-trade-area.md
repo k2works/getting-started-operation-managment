@@ -475,14 +475,14 @@ def is_large_attraction_facility(floor_area: float, threshold: float = 10000) ->
 
 ### Refactor
 
-人口と距離の確かめは `_check_positive` に、面積の確かめは `_check_site` と `_check_area` にまとめています。商圏の地図は、ライリーの法則の比の式をそのまま配列に当てはめていて、点ごとの繰り返しを書いていません。完成形は `lib/chapter18/` で、完成形のテストには、自分で書いたものに、図のテストを足しています。
+人口と距離の確かめは `_check_positive` に、面積の確かめは `_check_site` と `_check_area` にまとめています。商圏の地図は、ライリーの法則の比の式をそのまま配列に当てはめていて、点ごとの繰り返しを書いていません。完成形は `lib/chapter18/` で、完成形のテストには、自分で書いたものに、境界の値のテスト（1 未満の人口と面積、軸の上にない都市、建築面積と延べ面積が同じ平屋）と、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter18
 ```
 
 ```text
-33 passed
+37 passed
 ```
 
 ### 予想の答え合わせ

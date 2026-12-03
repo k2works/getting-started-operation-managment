@@ -420,14 +420,14 @@ def dc_tc_tradeoff(
 
 ### Refactor
 
-距離は `math.dist` に、ルートの距離は `route_length` に、向きのそろえ方は `_ending_with` に、3 つの指標の確かめは `_ratio` にまとめています。完成形は `lib/chapter19/` で、完成形のテストには、自分で書いたものに、図のテストを足しています。
+距離は `math.dist` に、ルートの距離は `route_length` に、向きのそろえ方は `_ending_with` に、3 つの指標の確かめは `_ratio` にまとめています。完成形は `lib/chapter19/` で、完成形のテストには、自分で書いたものに、境界の値のテスト（ルートの途中の配送先、量と同じ積載量、全体が 0、部分が 0 や全体と同じ）と、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter19
 ```
 
 ```text
-23 passed
+28 passed
 ```
 
 ### 予想の答え合わせ
