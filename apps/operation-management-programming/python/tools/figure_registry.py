@@ -29,6 +29,7 @@ from tools.figures import (  # noqa: E402
     ch15,
     ch16,
     ch17,
+    ch18,
 )
 
 FIGURES: dict[str, Callable[[], Figure]] = {
@@ -47,4 +48,5 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     **ch15.FIGURES,
     **ch16.FIGURES,
     **ch17.FIGURES,
+    **ch18.FIGURES,
 }
