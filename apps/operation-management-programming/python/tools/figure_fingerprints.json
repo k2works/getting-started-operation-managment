@@ -9,5 +9,8 @@
   "ch09-demand-trend": "bc44b6fce7f8d0fe93725b6c5d52208cf71e1cb13a495588815fdf8fecee1ab4",
   "ch10-control-chart": "a2ef39add51a2d1cb383656898cc0942447bdc91d55fd92e8da3309b679e87ff",
   "ch10-histogram": "eb27da08ee9a3a4be6480f40dfb1bde291a7a87c64eddd12003ef18d32cadb68",
-  "ch10-oc-curve": "982b60d3d74e0d857f96ef4ff642af77940f1a29e084bf1dee78d128ca5a6009"
+  "ch10-oc-curve": "982b60d3d74e0d857f96ef4ff642af77940f1a29e084bf1dee78d128ca5a6009",
+  "ch11-pareto": "31912ed0889112058e0ca74e30e897eefb53c036cc846995b2cbb393f0ba0da9",
+  "ch12-basket-rules": "2cb45f9b26d58fa3b3a7cc3a1744451dc6f3ac8ad9f3144b2e35554dfea655b1",
+  "ch13-cross-ratio": "e71aa93fc569060cda79a687741d3af6544a741f340041eb47343fe146c34c78"
 }
