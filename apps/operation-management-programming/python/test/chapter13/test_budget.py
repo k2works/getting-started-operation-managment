@@ -121,3 +121,20 @@ def test_店舗の部門別の指標() -> None:
     assert table["cross_ratio"].idxmax() == "bakery"
     assert table["gmroi"].idxmin() == "snacks"
     assert table["contribution"].sum() == pytest.approx(51_240 / 149_910)
+
+
+def test_在庫高は1未満でも正なら割り_小数の結果を返す() -> None:
+    turnover = stock_turnover(
+        pd.Series({"a": 3, "b": 1}), pd.Series({"a": 2, "b": 0.5})
+    )
+    assert turnover.to_dict() == pytest.approx({"a": 1.5, "b": 2})
+
+
+def test_百分率変異法は小数の結果を返し_月平均が1未満でも計算する() -> None:
+    assert percentage_variation_method(120, 301, 100) == pytest.approx(331.1)
+    assert basic_stock_method(1, 3, 0.5) == pytest.approx(3.5)
+
+
+def test_人時生産性は小数の結果を返し_労働時間が1未満でも計算する() -> None:
+    assert labor_productivity(100, 40) == pytest.approx(2.5)
+    assert labor_productivity(100, 0.5) == pytest.approx(200)

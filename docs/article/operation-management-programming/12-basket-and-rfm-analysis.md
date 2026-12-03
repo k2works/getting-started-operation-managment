@@ -554,14 +554,14 @@ def rfm_scores(table: pd.DataFrame, levels: int) -> pd.DataFrame:
 
 ### Refactor
 
-`association_rules` は、組ごとの計算を `basket_metrics` に任せ、組を作ることと絞ることだけを書いています。RFM の点は、3 つの指標を同じ関数 `score` で付け、違いは順位の向きだけです。完成形は `lib/chapter12/` で、完成形のテストには、自分で書いたものに、店舗の明細のバスケット分析と RFM 分析のテストと、図のテストを足しています。
+`association_rules` は、組ごとの計算を `basket_metrics` に任せ、組を作ることと絞ることだけを書いています。RFM の点は、3 つの指標を同じ関数 `score` で付け、違いは順位の向きだけです。完成形は `lib/chapter12/` で、完成形のテストには、自分で書いたものに、店舗の明細のバスケット分析と RFM 分析のテストと、境界の値（最小支持度 1、明細の最後の日を基準日にする）のテストと、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter12
 ```
 
 ```text
-30 passed
+32 passed
 ```
 
 店舗の明細では、bread と milk のリフト値が 1.49、coffee と donut が 3.02 です。RFM の 3 段階で R・F・M がすべて 3 点の会員は、M003、M006、M009、M011、M020 の 5 人です。

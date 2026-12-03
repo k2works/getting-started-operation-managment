@@ -105,3 +105,8 @@ def test_店舗の売上のABC分析() -> None:
         "coffee",
     ]
     assert table.index[table["rank"] == "C"].tolist() == ["apple", "cookie"]
+
+
+def test_売上が0の品目があっても合計が正なら並べる() -> None:
+    table = pareto_table(pd.Series({"a": 1, "b": 0}))
+    assert table["cumulative"].tolist() == pytest.approx([1, 1])

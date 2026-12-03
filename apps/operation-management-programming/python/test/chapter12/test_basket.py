@@ -89,3 +89,8 @@ def test_店舗でリフト値がいちばん高いのはコーヒーとドー�
     rules = association_rules(basket_table(load_pos()), min_support=0.1)
     assert set(rules.iloc[0][["x", "y"]]) == {"coffee", "donut"}
     assert rules.iloc[0]["lift"] == pytest.approx(3.023, abs=1e-3)
+
+
+def test_最小支持度は1ちょうどにできる() -> None:
+    rules = association_rules(basket_table(POS), min_support=1)
+    assert rules.empty

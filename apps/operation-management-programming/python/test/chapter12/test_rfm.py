@@ -85,3 +85,8 @@ def test_店舗の会員のRFM() -> None:
     scores = rfm_scores(table, levels=3)
     best = scores[(scores["R"] == 3) & (scores["F"] == 3) & (scores["M"] == 3)]
     assert best.index.tolist() == ["M003", "M006", "M009", "M011", "M020"]
+
+
+def test_明細の最後の日を基準日にできる() -> None:
+    table = rfm_table(POS, today="2025-11-25")
+    assert table.loc["M1", "recency"] == 5
