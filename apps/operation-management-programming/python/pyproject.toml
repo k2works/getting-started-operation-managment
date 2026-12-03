@@ -10,6 +10,7 @@ dependencies = [
     "jupyterlab>=4.4",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
+    "scipy>=1.18",
 ]
 
 # 手元・CI のどこでも同じ Python（.python-version）を使うため、uv が管理する Python に限定する
@@ -49,9 +50,9 @@ warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
 
-# ipywidgets は、型の情報を配布していない
+# ipywidgets と scipy は、型の情報を配布していない
 [[tool.mypy.overrides]]
-module = ["ipywidgets"]
+module = ["ipywidgets", "scipy.*"]
 ignore_missing_imports = true
 
 [dependency-groups]
