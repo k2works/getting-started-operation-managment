@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from tools.notebook_builder import write
-from tools.notebooks import ch01, ch02, ch03, ch04, ch05, ch06
+from tools.notebooks import ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08
 from tools.sliders import NotebookSpec
 
 NOTEBOOKS_DIR = Path(__file__).resolve().parents[1] / "notebooks"
@@ -24,6 +24,8 @@ NOTEBOOKS: dict[str, NotebookSpec] = {
     ch04.NAME: ch04.SPEC,
     ch05.NAME: ch05.SPEC,
     ch06.NAME: ch06.SPEC,
+    ch07.NAME: ch07.SPEC,
+    ch08.NAME: ch08.SPEC,
 }
 
 

@@ -99,6 +99,8 @@ nav:
           - 第 4 章 関数と標準時間: article/operation-management-programming/04-functions-and-standard-time.md
           - 第 5 章 制御フローとラインバランシング: article/operation-management-programming/05-control-flow-and-line-balancing.md
           - 第 6 章 モジュールと MRP: article/operation-management-programming/06-modules-and-mrp.md
+          - 第 7 章 図の描き方と在庫の発注方式: article/operation-management-programming/07-plotting-and-inventory.md
+          - 第 8 章 乱数と安全在庫: article/operation-management-programming/08-random-and-safety-stock.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
