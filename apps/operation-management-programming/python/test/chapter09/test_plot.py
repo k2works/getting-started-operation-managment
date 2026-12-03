@@ -62,9 +62,9 @@ def test_pyplotに図を残さない() -> None:
 
 def test_散布図に24か月の点を打つ() -> None:
     (ax,) = plot_trend("A").axes
-    points = ax.collections[0].get_offsets()
-    assert np.asarray(points)[:2].tolist() == [[1, 395], [2, 422]]
-    assert len(points) == 24
+    points = np.asarray(ax.collections[0].get_offsets())
+    assert points[:2].tolist() == [[1, 395], [2, 422]]
+    assert points.shape == (24, 2)
 
 
 def test_最小二乗法の直線を1か月目から24か月目まで引く() -> None:

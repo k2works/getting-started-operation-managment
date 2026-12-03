@@ -23,8 +23,10 @@ def plot_forecast(alpha: float, window: int) -> Figure:
     smoothed = exponential_smoothing(actual, alpha, actual[0])
     averaged = moving_average(actual, window)
     months = list(range(1, len(actual) + 2))
-    smoothed_mad = mean_absolute_deviation(actual[window:], smoothed[window:-1])
-    averaged_mad = mean_absolute_deviation(actual[window:], averaged[:-1])
+    smoothed_mad = mean_absolute_deviation(
+        actual[window:], smoothed[window:-1].tolist()
+    )
+    averaged_mad = mean_absolute_deviation(actual[window:], averaged[:-1].tolist())
     fig, ax = plt.subplots()
     ax.plot(months[:-1], actual, marker="o", label="Actual")
     ax.plot(months, smoothed, linestyle="--", label=f"Smoothing a={alpha:.1f}")

@@ -28,6 +28,10 @@ def test_割り切れない移動平均は小数になる() -> None:
     assert moving_average([1, 2], 2).tolist() == [1.5]
 
 
+def test_期間1の移動平均は前の期の実績() -> None:
+    assert moving_average(DEMAND, 1).tolist() == DEMAND
+
+
 @pytest.mark.parametrize("window", [0, 5])
 def test_移動平均の期間は1以上で実績の数以下(window: int) -> None:
     with pytest.raises(ValueError, match="期間は 1 以上"):
@@ -43,6 +47,11 @@ def test_加重移動平均は新しい期ほど重く見る() -> None:
 def test_重みが等しければ加重移動平均は移動平均と同じ() -> None:
     same = weighted_moving_average(DEMAND, [0.5, 0.5])
     assert same.tolist() == pytest.approx(moving_average(DEMAND, 2).tolist())
+
+
+def test_重み0の期は予測に効かない() -> None:
+    forecasts = weighted_moving_average(DEMAND, [0, 1])
+    assert forecasts.tolist() == [120, 110, 130]
 
 
 @pytest.mark.parametrize("weights", [[0.5, 0.4], [0.6, 0.6], [1.2, -0.2]])
@@ -86,6 +95,11 @@ def test_割り切れない傾きも求める() -> None:
     assert intercept == pytest.approx(5 / 6)
 
 
+def test_実績が2つなら2点を通る直線() -> None:
+    slope, intercept = linear_trend([100, 120])
+    assert (slope, intercept) == pytest.approx((20, 100))
+
+
 def test_実績が1つでは直線を引けない() -> None:
     with pytest.raises(ValueError, match="2 つ以上"):
         linear_trend([100])
@@ -107,6 +121,11 @@ def test_流動数曲線は受入と払出の累計と仕掛の数() -> None:
     assert received.tolist() == [30, 50, 75]
     assert issued.tolist() == [10, 35, 55]
     assert in_process.tolist() == [20, 15, 20]
+
+
+def test_受け入れた分を全部払い出せば仕掛は0() -> None:
+    _, _, in_process = cumulative_flow([10, 5], [10, 5])
+    assert in_process.tolist() == [0, 0]
 
 
 def test_払出の累計は受入の累計を超えない() -> None:
