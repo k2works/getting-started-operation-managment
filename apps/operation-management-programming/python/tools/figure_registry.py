@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 
 from matplotlib.figure import Figure  # noqa: E402
 
-from tools.figures import ch01, ch02, ch04, ch05, ch07, ch08, ch09  # noqa: E402
+from tools.figures import ch01, ch02, ch04, ch05, ch07, ch08, ch09, ch10  # noqa: E402
 
 FIGURES: dict[str, Callable[[], Figure]] = {
     **ch01.FIGURES,
@@ -23,4 +23,5 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     **ch07.FIGURES,
     **ch08.FIGURES,
     **ch09.FIGURES,
+    **ch10.FIGURES,
 }
