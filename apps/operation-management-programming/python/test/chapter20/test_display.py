@@ -62,3 +62,23 @@ def test_フェイスが足りないか売上が正しくなければ配らな�
 ) -> None:
     with pytest.raises(ValueError, match="フェイス"):
         allocate_facings(sales, total)
+
+
+@pytest.mark.parametrize(("height", "zone"), [(136, "有効陳列範囲"), (171, "範囲外")])
+def test_範囲の端のすぐ外(height: float, zone: str) -> None:
+    assert display_zone(height) == zone
+
+
+def test_ゴールデンゾーンは有効陳列範囲と同じでも_幅がなくてもよい() -> None:
+    assert display_zone(100, (75, 135), (75, 135)) == "ゴールデンゾーン"
+    assert display_zone(100, (60, 170), (100, 100)) == "ゴールデンゾーン"
+
+
+def test_最低の数は1つで_売上は0や1未満でもよい() -> None:
+    assert allocate_facings({"a": 1, "b": 0}, total=2) == {"a": 1, "b": 1}
+    assert allocate_facings({"a": 0.5, "b": 0.5}, total=2) == {"a": 1, "b": 1}
+
+
+def test_売上の合計が0なら配らない() -> None:
+    with pytest.raises(ValueError, match="フェイス"):
+        allocate_facings({"a": 0, "b": 0}, total=2)

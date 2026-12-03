@@ -63,3 +63,15 @@ def test_面積の基準の判定は負の面積を受けない() -> None:
         needs_large_store_notice(-1)
     with pytest.raises(ValueError, match="面積"):
         is_large_attraction_facility(-1)
+
+
+def test_面積は0や1未満でもよい() -> None:
+    assert building_coverage_ratio(0, 200) == 0
+    assert floor_area_ratio(1, 0.5) == 2
+    assert building_coverage_ratio(0.5, 1) == 0.5
+    assert not needs_large_store_notice(0)
+    assert not is_large_attraction_facility(0.5)
+
+
+def test_平屋なら建築面積と延べ面積は同じでよい() -> None:
+    assert fits_zoning(100, 100, 200, coverage_limit=0.6, far_limit=2.0)

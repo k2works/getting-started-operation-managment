@@ -45,3 +45,18 @@ def test_DCは在庫を持って早く届け_TCは在庫を持たずに時間が
 def test_量と日数と費用は0以上(args: tuple[int, int, int, int, int]) -> None:
     with pytest.raises(ValueError, match="0 以上"):
         dc_tc_tradeoff(*args)
+
+
+def test_部分は0から全体まで_全体は1未満の正でもよい() -> None:
+    assert loaded_ratio(0, 100) == 0
+    assert working_ratio(30, 30) == 1
+    assert load_factor(0.25, 0.5) == 0.5
+
+
+def test_全体が0ならエラー() -> None:
+    with pytest.raises(ValueError, match="全体"):
+        load_factor(0, 0)
+
+
+def test_量と日数と費用は0や1未満でもよい() -> None:
+    assert dc_tc_tradeoff(0, 0, 0.5, 0, 0) == {"DC": (0, 0), "TC": (0, 0)}

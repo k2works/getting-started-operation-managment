@@ -44,3 +44,16 @@ def test_積載量はどの配送先の量以上() -> None:
 def test_量のない配送先はつながない() -> None:
     with pytest.raises(ValueError, match="量"):
         savings_routes(DEPOT, STORES, {"P": 2, "Q": 3}, capacity=9)
+
+
+def test_ルートの途中の配送先はつながない() -> None:
+    # P-Q → [P, Q]、Q-S → [P, Q, S]。Q-R は Q がルートの途中なのでつながず、S-R でつなぐ
+    stores = STORES | {"S": (1.0, 1.0)}
+    demands = DEMANDS | {"S": 1}
+    routes = savings_routes(DEPOT, stores, demands, capacity=10)
+    assert routes == [["R", "S", "Q", "P"]]
+
+
+def test_積載量はどの配送先の量と同じでもよい() -> None:
+    routes = savings_routes(DEPOT, STORES, DEMANDS, capacity=4)
+    assert sorted(routes) == [["P"], ["Q"], ["R"]]

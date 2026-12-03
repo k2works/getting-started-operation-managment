@@ -55,3 +55,7 @@ def test_感度で率が1を超えるならエラー() -> None:
 def test_感度は6つの要素の名前だけ() -> None:
     with pytest.raises(ValueError, match="要素"):
         sensitivity(FACTORS, "price", 10)
+
+
+def test_率は0でもよい() -> None:
+    assert basket_value(BasketFactors(20, 0, 0.5, 0.3, 1.5, 200)) == 0

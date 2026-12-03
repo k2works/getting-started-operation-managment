@@ -49,3 +49,19 @@ def test_格子の行は縦の座標_列は横の座標() -> None:
 def test_2つの都市は別の場所になければならない() -> None:
     with pytest.raises(ValueError, match="都市"):
         reilly_share_grid(100, 100, (5, 5), (5, 5), np.array([0.0]), np.array([0.0]))
+
+
+def test_人口と距離は1未満の正でもよく_比は割り切れなくてもよい() -> None:
+    assert reilly_ratio(0.5, 1, 1, 1) == 0.5
+    assert reilly_ratio(100, 400, 10, 10) == 0.25
+    assert breaking_point(100, 100, 15) == 7.5
+
+
+def test_軸の上にない都市でも格子の割合を求める() -> None:
+    # A (1, 2) と B (7, 10) は人口が同じなので、真ん中 (4, 6) の割合は半分
+    xs = np.array([1.0, 4.0, 7.0])
+    ys = np.array([2.0, 6.0, 10.0])
+    share = reilly_share_grid(100, 100, (1, 2), (7, 10), xs, ys)
+    assert share[0, 0] == 1
+    assert share[1, 1] == pytest.approx(0.5)
+    assert share[2, 2] == 0
