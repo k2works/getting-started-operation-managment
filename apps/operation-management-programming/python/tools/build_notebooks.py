@@ -33,6 +33,7 @@ from tools.notebooks import (
     ch17,
     ch18,
     ch19,
+    ch20,
 )
 from tools.sliders import NotebookSpec
 
@@ -57,6 +58,7 @@ NOTEBOOKS: dict[str, NotebookSpec] = {
     ch17.NAME: ch17.SPEC,
     ch18.NAME: ch18.SPEC,
     ch19.NAME: ch19.SPEC,
+    ch20.NAME: ch20.SPEC,
 }
 
 
