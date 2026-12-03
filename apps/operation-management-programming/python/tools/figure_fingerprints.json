@@ -10,5 +10,6 @@
   "ch10-control-chart": "a2ef39add51a2d1cb383656898cc0942447bdc91d55fd92e8da3309b679e87ff",
   "ch10-histogram": "eb27da08ee9a3a4be6480f40dfb1bde291a7a87c64eddd12003ef18d32cadb68",
   "ch10-oc-curve": "982b60d3d74e0d857f96ef4ff642af77940f1a29e084bf1dee78d128ca5a6009",
-  "ch11-pareto": "31912ed0889112058e0ca74e30e897eefb53c036cc846995b2cbb393f0ba0da9"
+  "ch11-pareto": "31912ed0889112058e0ca74e30e897eefb53c036cc846995b2cbb393f0ba0da9",
+  "ch12-basket-rules": "2cb45f9b26d58fa3b3a7cc3a1744451dc6f3ac8ad9f3144b2e35554dfea655b1"
 }
