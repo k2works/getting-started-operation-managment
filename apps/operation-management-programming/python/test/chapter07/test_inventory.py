@@ -120,3 +120,19 @@ def test_定期発注の値の範囲(
 ) -> None:
     with pytest.raises(ValueError):
         periodic_order_quantity(daily, period, lead_time, safety, 0)
+
+
+def test_発注費が1円でも経済的発注量を計算できる() -> None:
+    assert eoq(1200, 1, 120) == pytest.approx(4.472, abs=1e-3)
+
+
+def test_保管費が1円未満でも経済的発注量を計算できる() -> None:
+    assert eoq(1200, 2000, 0.5) == pytest.approx(3098.387, abs=1e-3)
+
+
+def test_小さい値でも割り算を切り捨てない() -> None:
+    assert eoq(1, 1, 3) == pytest.approx(0.8165, abs=1e-4)
+
+
+def test_発注間隔は1日でもよい() -> None:
+    assert periodic_order_quantity(5, 1, 3, 10, 25) == 5

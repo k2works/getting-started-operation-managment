@@ -90,3 +90,21 @@ def test_調達期間は1以上で最初の在庫は0以上(lead_time: int, init
 def test_発注間隔は1以上() -> None:
     with pytest.raises(ValueError, match="発注間隔は 1 以上"):
         simulate_fixed_interval([10], 1, 30, review_period=0, target=40)
+
+
+def test_平均や日数が0でも需要を作れる() -> None:
+    assert generate_demands(0, 0, 3, seed=1) == [0, 0, 0]
+    assert generate_demands(20, 5, 0, seed=1) == []
+
+
+def test_最初の在庫が0でも動かせる() -> None:
+    log = simulate_fixed_quantity(
+        [5], lead_time=1, initial=0, reorder_point=0, order_quantity=1
+    )
+    assert log == InventoryLog(stock=[0], shortage=5, orders=1)
+
+
+def test_結果は書き換えられない() -> None:
+    log = simulate_fixed_quantity([5], 1, 10, 0, 10)
+    with pytest.raises(AttributeError):
+        log.orders = 0  # type: ignore[misc]

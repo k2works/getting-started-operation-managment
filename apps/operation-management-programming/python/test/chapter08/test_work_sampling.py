@@ -24,10 +24,17 @@ def test_信頼度を変えられる() -> None:
 
 @pytest.mark.parametrize(
     ("ratio", "error", "confidence"),
-    [(0, 0.02, 0.95), (1, 0.02, 0.95), (0.2, 0, 0.95), (0.2, 0.02, 1)],
+    [
+        (0, 0.02, 0.95),
+        (1, 0.02, 0.95),
+        (0.2, 0, 0.95),
+        (0.2, 1, 0.95),
+        (0.2, 0.02, 0),
+        (0.2, 0.02, 1),
+    ],
 )
 def test_観測回数の値の範囲(ratio: float, error: float, confidence: float) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="0 より大きく 1 より小さく"):
         required_observations(ratio, error, confidence)
 
 
@@ -52,3 +59,12 @@ def test_観測が少ないと比率は大きくぶれる() -> None:
 def test_観測の値の範囲(ratio: float, observations: int) -> None:
     with pytest.raises(ValueError):
         simulate_work_sampling(ratio, observations, seed=1)
+
+
+def test_比率が0か1なら観測の比率もそのまま() -> None:
+    assert simulate_work_sampling(0, 10, seed=1) == 0
+    assert simulate_work_sampling(1, 10, seed=1) == 1
+
+
+def test_観測は1回でもよい() -> None:
+    assert simulate_work_sampling(0.2, 1, seed=1) in (0, 1)

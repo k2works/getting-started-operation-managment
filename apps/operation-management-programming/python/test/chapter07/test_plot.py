@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import pytest
 from matplotlib.figure import Figure
 
 from lib.chapter07.plot import plot_inventory_cost
@@ -24,6 +25,12 @@ def test_発注量を20から800まで20刻みで変えて費用の線を描く(
     assert lines["Ordering cost"][1][:2] == [120_000, 60_000]
     assert lines["Holding cost"][1][:2] == [1_200, 2_400]
     assert lines["Total cost"][1][:2] == [121_200, 62_400]
+
+
+def test_発注の回数が割り切れない発注量でも費用を小数で描く() -> None:
+    lines = _lines(plot_inventory_cost(2000, 24))
+    # 発注量 140 個のとき、発注の回数は 1,200 ÷ 140 = 8.57… 回
+    assert lines["Ordering cost"][1][6] == pytest.approx(17_142.857, abs=1e-3)
 
 
 def test_経済的発注量に印を付ける() -> None:

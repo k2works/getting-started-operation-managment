@@ -552,14 +552,14 @@ def plot_inventory_cost(order_cost: int, holding_rate_percent: int) -> Figure:
 
 ### Refactor
 
-0 以上の確かめを `_check_non_negative` に、発注点の式を `reorder_point` にまとめたので、定期発注の関数は、何を足して何を引くかだけを書いています。図の関数も、在庫費用の式を書き直さずに `total_inventory_cost` を呼びます。完成形は `lib/chapter07/` で、テストは自分で書いたものと同じです。章のテストは、次のとおりです。
+0 以上の確かめを `_check_non_negative` に、発注点の式を `reorder_point` にまとめたので、定期発注の関数は、何を足して何を引くかだけを書いています。図の関数も、在庫費用の式を書き直さずに `total_inventory_cost` を呼びます。完成形は `lib/chapter07/` で、完成形のテストには、境界の値（発注費 1 円、保管費 1 円未満、小さい値の割り算、発注間隔 1 日）の 4 件と、発注の回数が割り切れない発注量の図のテスト 1 件を足しています。章のテストは、次のとおりです。
 
 ```bash
 uv run pytest test/chapter07
 ```
 
 ```text
-36 passed
+41 passed
 ```
 
 ### 予想の答え合わせ
