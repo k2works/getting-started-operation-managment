@@ -34,7 +34,7 @@ generated: { by: claude-code, at: 2026-12-02T00:00:00Z }
 
 ## 章構成
 
-全 20 章の 5 部構成の予定です。公開済みの章は、第 1〜10 章です。リンクのない章は準備中です。
+全 20 章の 5 部構成の予定です。公開済みの章は、第 1〜13 章です。リンクのない章は準備中です。
 
 ### 第 1 部: Python の基礎と生産の基本の式
 
@@ -60,9 +60,9 @@ generated: { by: claude-code, at: 2026-12-02T00:00:00Z }
 | :--- | :--- | :--- |
 | [第 9 章](09-numpy-and-demand-forecast.md) | 需要予測 | NumPy |
 | [第 10 章](10-scipy-and-quality-control.md) | 管理図と抜取検査 | SciPy |
-| 第 11 章 | POS データの ABC 分析 | pandas |
-| 第 12 章 | バスケット分析と RFM 分析 | pandas の集約と図 |
-| 第 13 章 | 商品予算計画 | 復習 |
+| [第 11 章](11-pandas-and-abc-analysis.md) | POS データの ABC 分析 | pandas |
+| [第 12 章](12-basket-and-rfm-analysis.md) | バスケット分析と RFM 分析 | pandas の集約と図 |
+| [第 13 章](13-merchandise-budget.md) | 商品予算計画 | 復習 |
 
 ### 第 4 部: 計画と工場のアルゴリズム
 
