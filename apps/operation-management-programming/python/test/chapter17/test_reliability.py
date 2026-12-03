@@ -50,3 +50,11 @@ def test_負荷時間は正_故障の時間と回数は0以上(amount: float, lo
         failure_intensity(amount, loading)
     with pytest.raises(ValueError, match="負荷時間"):
         failure_frequency(int(amount), loading)
+
+
+def test_境界の値と小数の結果() -> None:
+    assert mtbf(0, 3) == 0
+    assert mtbf(900, 1) == 900
+    assert mttr(10, 4) == 2.5
+    assert availability(0.5, 0.5) == 0.5
+    assert failure_intensity(0, 0.5) == 0

@@ -409,14 +409,14 @@ def failure_frequency(failures: int, loading_time: float) -> float:
 
 ### Refactor
 
-3 つの率の確かめは各関数に、時間の内訳の確かめは設備総合効率に、信頼性の割り算は `_per_count` と `_per_loading` にまとめています。完成形は `lib/chapter17/` で、完成形のテストには、自分で書いたものに、図のテストを足しています。
+3 つの率の確かめは各関数に、時間の内訳の確かめは設備総合効率に、信頼性の割り算は `_per_count` と `_per_loading` にまとめています。完成形は `lib/chapter17/` で、完成形のテストには、自分で書いたものに、境界の値のテスト（停止時間が負荷時間と同じ、加工数 0、良品 0、小数の MTTR）と、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter17
 ```
 
 ```text
-32 passed
+34 passed
 ```
 
 ### 予想の答え合わせ

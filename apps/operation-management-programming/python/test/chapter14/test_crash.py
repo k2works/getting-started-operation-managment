@@ -54,3 +54,21 @@ def test_最短の所要時間と費用は0以上() -> None:
         Crash(-1, 10)
     with pytest.raises(ValueError, match="費用"):
         Crash(1, -10)
+
+
+def test_最短の所要時間と費用は0でもよい_同じ短縮は集合で1つ() -> None:
+    assert len({Crash(0, 0), Crash(0, 0)}) == 1
+
+
+def test_並んだ2つの経路は一緒に縮める() -> None:
+    plan = {"A": Activity(1, 2, 3), "B": Activity(1, 2, 3)}
+    crashes = {"A": Crash(1, 10), "B": Crash(1, 20)}
+    shortened, cost = crash_schedule(plan, crashes, target=2)
+    assert (shortened["A"].duration, shortened["B"].duration, cost) == (2, 2, 30)
+
+
+def test_費用が同じなら先に始まる作業を縮める() -> None:
+    plan = {"A": Activity(1, 2, 3), "B": Activity(2, 3, 3)}
+    crashes = {"A": Crash(1, 10), "B": Crash(1, 10)}
+    shortened, _ = crash_schedule(plan, crashes, target=5)
+    assert (shortened["A"].duration, shortened["B"].duration) == (2, 3)

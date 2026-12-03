@@ -69,3 +69,15 @@ def test_基準の速さで作った時間は稼働時間を超えない(
 def test_良品は0個以上で加工した数以下(good: int, processed: int) -> None:
     with pytest.raises(ValueError, match="良品"):
         quality_rate(good, processed)
+
+
+def test_境界の値() -> None:
+    assert time_availability(0.5, 0) == 1
+    assert time_availability(480, 480) == 0
+    assert performance_rate(0.5, 0, 420) == 0
+    assert quality_rate(0, 720) == 0
+    assert quality_rate(1, 1) == 1
+    with pytest.raises(ValueError, match="稼働時間"):
+        performance_rate(0, 720, 420)
+    with pytest.raises(ValueError, match="良品"):
+        quality_rate(0, 0)

@@ -82,3 +82,11 @@ def test_VEの対象はコスト低減の期待額の大きい順() -> None:
 def test_機能が揃わないか_コストが正でなければ選ばない(costs: pd.Series) -> None:
     with pytest.raises(ValueError, match="コスト"):
         ve_targets(function_evaluation(WEIGHTS, 1000), costs)
+
+
+def test_1より小さい値と重要度0の機能も計算する() -> None:
+    assert value_index(1, 0.5) == 2
+    weights = pd.Series({"light": 1, "look": 0})
+    assert function_evaluation(weights, 1).to_dict() == {"light": 1, "look": 0}
+    table = ve_targets(pd.Series({"look": 0.5}), pd.Series({"look": 0.5}))
+    assert table["value"].tolist() == [1]

@@ -78,3 +78,17 @@ def test_作業の順序が輪になっていたら計算しない() -> None:
     loop = PROJECT | {"back": Activity(4, 2, 1)}
     with pytest.raises(ValueError, match="cycle"):
         earliest_times(loop)
+
+
+def test_同じ作業は集合で1つにまとまる() -> None:
+    assert len({Activity(1, 2, 3), Activity(1, 2, 3)}) == 1
+
+
+def test_余裕のないダミーはクリティカルパスに入れない_1日の作業は入れる() -> None:
+    plan = {
+        "A": Activity(1, 2, 3),
+        "dummy": Activity(2, 3, 0),
+        "B": Activity(1, 3, 2),
+        "C": Activity(3, 4, 1),
+    }
+    assert critical_path(plan) == ["A", "C"]

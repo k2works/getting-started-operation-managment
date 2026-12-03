@@ -96,3 +96,12 @@ def test_DI分析の距離は位置の差の大きさ() -> None:
 def test_位置のない部門があればDI分析をしない() -> None:
     with pytest.raises(ValueError, match="運搬"):
         di_analysis(MOVES, {"cut": 0, "drill": 10})
+
+
+def test_境界の値() -> None:
+    with pytest.raises(ValueError, match="境界"):
+        pq_classify(VOLUMES, 0.8, 0.8)
+    with pytest.raises(ValueError, match="生産量"):
+        pq_classify(pd.Series({"P1": 0}), 0.8, 0.95)
+    table = pq_classify(pd.Series({"P1": 1, "P2": 0}), 0.8, 0.95)
+    assert table["layout"].tolist() == ["機能別", "機能別"]

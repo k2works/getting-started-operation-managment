@@ -95,3 +95,14 @@ def test_余力は能力から負荷を引く_負なら能力が足りない() -
 def test_能力は正でなければならない() -> None:
     with pytest.raises(ValueError, match="能力"):
         spare_capacity({"cut": 30}, capacity=0)
+
+
+def test_時間0の仕事と工程も扱える_同じ棒は集合で1つ() -> None:
+    assert johnson_order({"P": (0, 3), "Q": (2, 0)}) == ["P", "Q"]
+    assert forward_schedule([0, 2], start=5) == [(5, 5), (5, 7)]
+    assert len({Bar("A", 1, 0, 3), Bar("A", 1, 0, 3)}) == 1
+
+
+def test_仕事のない並びの総所要時間は0_能力1も計算する() -> None:
+    assert makespan([], {"A": (3, 6)}) == 0
+    assert spare_capacity({"cut": 1}, capacity=1) == {"cut": 0}

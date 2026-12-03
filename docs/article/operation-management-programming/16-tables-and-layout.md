@@ -582,14 +582,14 @@ def ve_targets(evaluations: pd.Series, costs: pd.Series) -> pd.DataFrame:
 
 ### Refactor
 
-P-Q 分析は第 11 章の `pareto_table` に、運搬の表の確かめは `_check_moves` に、価値の計算は `value_index` にまとめています。完成形は `lib/chapter16/` で、完成形のテストには、自分で書いたものに、図のテストを足しています。
+P-Q 分析は第 11 章の `pareto_table` に、運搬の表の確かめは `_check_moves` に、価値の計算は `value_index` にまとめています。完成形は `lib/chapter16/` で、完成形のテストには、自分で書いたものに、境界の値のテスト（同じ 2 つの境界、生産量 0、1 より小さいコスト、重要度 0）と、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter16
 ```
 
 ```text
-40 passed
+42 passed
 ```
 
 ### 予想の答え合わせ
