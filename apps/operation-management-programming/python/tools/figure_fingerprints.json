@@ -4,5 +4,10 @@
   "ch04-standard-time": "cc8bfdf4f8ab33b3c28c89029bde376c58b305284af2abddfb26f5a371c303b0",
   "ch05-pitch-diagram": "9bd3ba7044351051741ec65d5c7b61da57387454e35082214279ebcdbef377be",
   "ch07-inventory-cost": "ba79aa94404760df6a0a8145a79efc462247615966b1313ee3c9c70e0f5758b0",
-  "ch08-inventory-simulation": "f62cf4ea52caac5798ac1557590780f89414b6e05a68e2522e438e748e6d85d4"
+  "ch08-inventory-simulation": "f62cf4ea52caac5798ac1557590780f89414b6e05a68e2522e438e748e6d85d4",
+  "ch09-demand-forecast": "f3350a45a3d0b6ab883f45bf913126f7b5d15c18386f6fb5ffa403b4839c46f5",
+  "ch09-demand-trend": "bc44b6fce7f8d0fe93725b6c5d52208cf71e1cb13a495588815fdf8fecee1ab4",
+  "ch10-control-chart": "a2ef39add51a2d1cb383656898cc0942447bdc91d55fd92e8da3309b679e87ff",
+  "ch10-histogram": "eb27da08ee9a3a4be6480f40dfb1bde291a7a87c64eddd12003ef18d32cadb68",
+  "ch10-oc-curve": "982b60d3d74e0d857f96ef4ff642af77940f1a29e084bf1dee78d128ca5a6009"
 }
