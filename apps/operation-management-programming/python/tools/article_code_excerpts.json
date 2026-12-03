@@ -4,5 +4,15 @@
     "def productivity(output: int, inputs: int) -> float:\n    if inputs <= 0:\n        raise ValueError(\"投入量は 0 より大きくなければならない\")\n    if output < 0:\n        raise ValueError(\"産出量は 0 以上でなければならない\")\n    return output / inputs",
     "def yield_rate(output: int, material: int) -> float:\n    if output > material:\n        raise ValueError(\"製品の量は、投入した材料の量を超えられない\")\n    return productivity(output, material)",
     "def operating_rate(operating: int, available: int) -> float:\n    if operating > available:\n        raise ValueError(\"稼働した時間は、利用できる時間を超えられない\")\n    return productivity(operating, available)"
+  ],
+  "02-data-types-and-markup.md": [
+    "def markup_on_price(price: int, cost: int) -> float:\n    return (price - cost) / price",
+    "def markup_on_cost(price: int, cost: int) -> float:\n    return (price - cost) / cost"
+  ],
+  "03-containers-and-jan-code.md": [
+    "def jan_check_digit(body: str) -> int:\n    digits = [int(char) for char in body]\n    total = sum(digits[-1::-2]) * 3 + sum(digits[-2::-2])\n    return (10 - total % 10) % 10"
+  ],
+  "04-functions-and-standard-time.md": [
+    "def normal_time(observed: float, rating_percent: int = 100) -> float:\n    return observed * rating_percent / 100"
   ]
 }
