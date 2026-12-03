@@ -50,7 +50,7 @@ from lib.chapter13.budget import (
 for month_sales in [80, 100, 150]:
     basic = basic_stock_method(month_sales, 300, 100)
     variation = percentage_variation_method(month_sales, 300, 100)
-    print(f"当月売上 {month_sales}: 基準在庫法 {basic:.0f}、百分率変異法 {variation:.0f}")
+    print(f"{month_sales}: 基準在庫法 {basic:.0f}、百分率変異法 {variation:.0f}")
 print(f"仕入高予算: {purchase_budget(1000, 400, 300, markdown=50):.0f}")
 """
         ),

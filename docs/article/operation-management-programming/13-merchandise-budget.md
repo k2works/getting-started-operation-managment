@@ -373,7 +373,7 @@ def labor_productivity(gross_profit: float, labor_hours: float) -> float:
 ```python
 def load_departments() -> pd.DataFrame:
     """架空の店舗の、2025 年 11 月の部門別の売上・粗利益・平均在庫高（売価と原価）。"""
-    return pd.read_csv(DATA_DIR / "store_departments.csv", index_col="department")
+    return pd.read_csv(DEPARTMENTS_PATH, index_col="department")
 
 
 def department_indicators(departments: pd.DataFrame) -> pd.DataFrame:

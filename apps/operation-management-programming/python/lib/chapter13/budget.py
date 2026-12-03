@@ -4,12 +4,14 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEPARTMENTS_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "store_departments.csv"
+)
 
 
 def load_departments() -> pd.DataFrame:
     """架空の店舗の、2025 年 11 月の部門別の売上・粗利益・平均在庫高（売価と原価）。"""
-    return pd.read_csv(DATA_DIR / "store_departments.csv", index_col="department")
+    return pd.read_csv(DEPARTMENTS_PATH, index_col="department")
 
 
 def _check_inventory(inventory: pd.Series) -> None:

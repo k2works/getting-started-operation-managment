@@ -5,17 +5,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+POS_PATH = Path(__file__).resolve().parents[2] / "data" / "store_pos.csv"
+ITEMS_PATH = Path(__file__).resolve().parents[2] / "data" / "store_items.csv"
 
 
 def load_pos() -> pd.DataFrame:
     """架空の店舗の、2025 年 11 月の POS の明細。1 行が、レシートの 1 品目。"""
-    return pd.read_csv(DATA_DIR / "store_pos.csv", dtype={"member": "string"})
+    return pd.read_csv(POS_PATH, dtype={"member": "string"})
 
 
 def load_items() -> pd.DataFrame:
     """架空の店舗の商品表。品目を行の名前（index）にし、部門・売価・原価を持つ。"""
-    return pd.read_csv(DATA_DIR / "store_items.csv", index_col="item")
+    return pd.read_csv(ITEMS_PATH, index_col="item")
 
 
 def item_sales(pos: pd.DataFrame) -> pd.Series:
