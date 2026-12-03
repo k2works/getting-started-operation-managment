@@ -246,8 +246,6 @@ from practice.chapter09.forecast import (
     moving_average,
     weighted_moving_average,
 )
-
-DEMAND = [100, 120, 110, 130]
 ```
 
 <!-- replay: add practice/chapter09/test_forecast.py -->
@@ -320,8 +318,6 @@ from practice.chapter09.forecast import (
     moving_average,
     weighted_moving_average,
 )
-
-DEMAND = [100, 120, 110, 130]
 ```
 
 <!-- replay: add practice/chapter09/test_forecast.py -->
@@ -413,8 +409,6 @@ from practice.chapter09.forecast import (
     moving_average,
     weighted_moving_average,
 )
-
-DEMAND = [100, 120, 110, 130]
 ```
 
 <!-- replay: add practice/chapter09/test_forecast.py -->
@@ -541,14 +535,14 @@ def plot_trend(product: str) -> Figure:
 
 ### Refactor
 
-移動平均と加重移動平均は、どちらも `np.convolve` の 1 行で、違いは渡す重みだけです。どの関数も、for 文で 1 期ずつ足す代わりに、配列全体の計算で書いたので、式の Σ とコードが 1 対 1 で対応しています。for 文が残るのは、前の結果を使う指数平滑法だけです。完成形は `lib/chapter09/` で、自分で書いたテストに、図のテストを足しています。
+移動平均と加重移動平均は、どちらも `np.convolve` の 1 行で、違いは渡す重みだけです。どの関数も、for 文で 1 期ずつ足す代わりに、配列全体の計算で書いたので、式の Σ とコードが 1 対 1 で対応しています。for 文が残るのは、前の結果を使う指数平滑法だけです。完成形は `lib/chapter09/` で、完成形のテストには、自分で書いたものに、境界の値（期間 1 の移動平均、重み 0、実績 2 つの直線、払出が受入に追いついて仕掛が 0 になる期）の 4 件と、図のテストを足しています。
 
 ```bash
 uv run pytest test/chapter09
 ```
 
 ```text
-38 passed
+42 passed
 ```
 
 ### 予想の答え合わせ

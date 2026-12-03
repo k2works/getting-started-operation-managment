@@ -101,6 +101,8 @@ nav:
           - 第 6 章 モジュールと MRP: article/operation-management-programming/06-modules-and-mrp.md
           - 第 7 章 図の描き方と在庫の発注方式: article/operation-management-programming/07-plotting-and-inventory.md
           - 第 8 章 乱数と安全在庫: article/operation-management-programming/08-random-and-safety-stock.md
+          - 第 9 章 NumPy と需要予測: article/operation-management-programming/09-numpy-and-demand-forecast.md
+          - 第 10 章 SciPy と品質管理: article/operation-management-programming/10-scipy-and-quality-control.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
