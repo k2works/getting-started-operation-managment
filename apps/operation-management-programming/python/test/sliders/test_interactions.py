@@ -93,6 +93,13 @@ def test_端と初期値のすべての組合せで図が描ける(
             for line in ax.lines
             for value in np.asarray(line.get_ydata())
         ]
+        # 散布図の点（PathCollection など）の位置
+        values += [
+            float(value)
+            for ax in figure.axes
+            for collection in ax.collections
+            for value in np.asarray(collection.get_offsets()).ravel()
+        ]
         assert figure.axes, combination
         assert heights or values, combination
         assert all(math.isfinite(h) for h in [*heights, *values]), combination
